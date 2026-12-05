@@ -25,6 +25,17 @@ Also seen: Gothic UI Customizer 2.3.2 (1.1, no UE4SS; HUD layout, dialogue fonts
 and Map Improvements): https://www.nexusmods.com/gothic1remake/mods/698. Quest2HUD 2.0.0 moved to the game's own mod
 system (needs ChinMods 0.3.2 or newer): https://www.nexusmods.com/gothic1remake/mods/498.
 
+## What the megamod fills (0.4.2, the player's decision of 2026-12-05: replace and update all)
+
+| Gap | Filled by | Not filled |
+|---|---|---|
+| PutAwayTorchRedux (key T) | `Extras/MegaTorch.as`: tap draws / puts away the torch | hold to drop (no such call in the game's scripts) |
+| FocusNearbyPickups (F6, outlines within 10 m) | `Extras/MegaOutline.as`: the game's own focus outline on every item within the distance; Quick Loot does the picking up | - |
+| BystanderXP (100 %, 50 m) | `Extras/MegaBystander.as`: the dead one's kill experience when the hero did not get it | - |
+| HUDMap's place in the top right | HUD and Map Improvements draws the minimap; the megamod's notes and timers boxes in that corner start below it (setting, 320 px) | the megamod's map name pins (not ported, `modkit/README.md`) |
+
+All OFFLINE until the package compiles and a session shows them (HANDOFF P8, P9).
+
 ## UE4SS on 1.1
 
 Three community ways around the game's check were found. All of them get past a check the developer put in on

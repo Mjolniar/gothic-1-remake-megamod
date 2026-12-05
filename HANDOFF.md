@@ -18,8 +18,10 @@ committed). From now on this repository is the source; `<h>\mega` on the PC is t
   check is not done (the developer asks for its API). The player chose (2026-11-05, "Do all please."): the port of
   the modules to the official ModKit. Written in the cloud the same day: `modkit/` (megamod 0.4.0, not compiled yet;
   `modkit/README.md`), installer `deploy/install_modkit.py`. 2026-12-05: 0.4.1 (nine certain compile errors fixed,
-  found by the new `modkit/tools/check_types.py`); the other mods on 1.1: `research/othermods-1.1.md` (P9). Next: P8
-  on the PC. 0.3.6 is not installed (it cannot run).
+  found by the new `modkit/tools/check_types.py`); the other mods on 1.1: `research/othermods-1.1.md` (P9). 0.4.2: the
+  player replaces the other mods ("Replace and update all"); the megamod fills what they leave (torch key, loot
+  outlines, bystander experience, room for the minimap). Next: P8, then P9, on the PC. 0.3.6 is not installed (it
+  cannot run).
 - The game got its Feature Update 1 on 2026-10-29, with the official ModKit (the game's scripts, public): P7. In the
   cloud: the mod's data and names checked against it, 0.3.6 made (committed, not installed; it contains 0.3.5).
 - Next, local session: P7 steps 1-4 on the PC, then release 0.3.6 + app 2.1.2 (section 3).
@@ -89,8 +91,8 @@ committed). From now on this repository is the source; `<h>\mega` on the PC is t
 
 ## 3. Next step
 
-**Local session: P8 - install the ModKit package 0.4.1 and the first start with compile errors shown.** The UE4SS
-release below (0.3.6) waits: the game exits when UE4SS is loaded.
+**Local session: P8 - install the ModKit package 0.4.2 and the first start with compile errors shown; then P9 - the
+other mods' replacements and updates.** The UE4SS release below (0.3.6) waits: the game exits when UE4SS is loaded.
 
 **Local session: the game update (P7 steps 1-4), then release megamod 0.3.6 + settings app 2.1.2.** 0.3.6 = 0.3.5
 (P5: shorter settings texts) + the changes for Feature Update 1 (P7: magic 1.0.2, repopulate 1.5.1, melee 1.0.1,
@@ -469,6 +471,8 @@ Written in the cloud 2026-11-05: `modkit/G1R_MegaMod` (0.4.0; what is ported and
 overrides, out parameters): nine `float` variables passed to the game's `float32&` attribute reads (locks, movement,
 regen) -> `float32`; both checkers 0 problems, also over a locally generated `MegaRegrowth.as` (801 herb, 1516 loose
 spawners); suite 27 / 7478, lint 188 / 0 (UE4SS mod unchanged). The steps had no way to enable the mod: added (step 4).
+2026-12-05 (cloud): 0.4.2 - `Extras/` (P9): torch key, loot outlines, bystander experience, minimap room; both checkers
+0 problems. Step 5 also covers the page "MegaMod: Extras" (defaults are his old values: T, F6, 10 m, 100 % / 50 m).
 Steps on the PC, one at a time:
 1. Game closed (`Get-Process G1R*`). Saves: hash list first (`audit_megamod.py` way), copies kept.
 2. `git clone https://github.com/AlkimiaInteractive/G1R-Modkit` (any folder), then
@@ -498,10 +502,33 @@ Improvements 6.0.0 (ModKit; minimap, compass, NPC tracking) for HUDMap; Quick Lo
 highlighting. Native 1.1 releases without UE4SS: Auto Pick Up (area-autoloot), Show Item Value. Unknown: PutAwayTorch,
 BystanderXP, the Snappier Blocking pak. Three community ways to run UE4SS on 1.1 exist (renamed DLL, unlocker,
 patched executable) - not used (section 0).
-Decisions of the player (nothing installed or replaced without them): which of these to install; whether to set
-the HUD and Map Improvements minimap to his HUDMap values (top right, north up, scale 1.0625, offsets 25 - its own
-settings, written by him or with his word). Local session after his choice: game closed, backup, install from the
-mod pages, his old UE4SS mod folders left in place.
+Decision of the player 2026-12-05: "Replace and update all, try to match our mod utility to those udpates if possible
+in that we fill any gaps that it leaves." HUDMap -> HUD and Map Improvements; FocusNearbyPickups -> Quick Loot plus the
+megamod's outlines; Auto Pick Up and Show Item Value -> their 1.1 releases.
+Cloud part DONE 2026-12-05: megamod 0.4.2 `modkit/G1R_MegaMod/Script/G1R_MegaMod/Extras/` (page "MegaMod: Extras",
+12 settings) stands in for the mods without a 1.1 version: torch key T (PutAwayTorch's tap; its hold-to-drop has no
+call in the game's scripts), outlines on items within 10 m, F6 (FocusNearbyPickups), experience for kills by others
+within 50 m, 100 % (BystanderXP); notes and timers in the top right start below 320 px (room for the minimap). Not
+filled: map name pins (the game's map markers are icons only and live in the save). All OFFLINE / UNKNOWN until P8
+compiles.
+Steps on the PC, after P8 step 4 (the megamod compiles), one at a time:
+1. Game closed (`Get-Process G1R*`). Backup of `<game>\G1R\Mods\` and of the native mods' folders and .ini files.
+2. The player downloads from the Nexus pages in `research/othermods-1.1.md` (the cloud cannot reach Nexus): HUD and
+   Map Improvements 6.0.0 or newer, Quick Loot, the 1.1 files of G1R_AutoPickUpItemNative and G1R_ShowItemValueNative.
+   Read each archive's own install notes before copying; ModKit mods go to `<game>\G1R\Mods\<name>\` and are ticked
+   in the mod list (`-ModManagementUI`). Old UE4SS mod folders (HUDMap, PLuaModLoader, SharedModMenu) stay in place;
+   no `enabled.txt`, `mods.txt` or `mods.json` is written.
+3. Auto Pick Up 1.1: keep his values in its .ini where the key still exists (`AreaLootingRadius=500`, hold R / toggle
+   X, filter Torch: `docs/history/PLAN.md` table); a key the new version renamed: tell him, do not guess.
+4. HUD and Map Improvements: its own settings to his HUDMap values (top right, north up, scale 1.0625, offsets 25) -
+   only with his word for each value. Then MegaMod: Extras / "Boxes in the top right start below" to the minimap's
+   real height (320 is a guess).
+5. One session by him: torch key, outlines (do they show beyond the game's focus distance; does Quick Loot still take
+   only the item in focus with the outlines on), bystander experience (`[MegaMod bystander]` lines), the boxes below
+   the minimap. Facts files get IN-GAME rows. PutAwayTorchRedux, BystanderXP, RenderBridge: UE4SS C++ mods, they do not
+   load without UE4SS; left in place. If a 1.1 version of PutAwayTorch or BystanderXP is installed later, switch the
+   matching Extras part off (two torch keys, experience paid twice). The Snappier Blocking pak: left as it is; if it
+   stops the game, move it into the backup, with his word.
 
 ## 5. Open questions for the player (asked once; do not ask again, act on the answer when it comes)
 

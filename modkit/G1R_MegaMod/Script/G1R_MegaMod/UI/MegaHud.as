@@ -112,9 +112,19 @@ class UMegaHud : UGothicModExt_WidgetExtension
 			const UMegaSettings_Timers T = UMegaSettings_Timers.DefaultObject;
 			int Corner = Mega::Int(T.Position);       // 1 bottom left, 2 top left, 3 bottom right, 4 top right
 			int Mapped = Corner == 1 ? 4 : (Corner == 2 ? 2 : (Corner == 3 ? 3 : 1));
-			Place(TimersText, Mapped, Mega::Int(T.DistanceX), Mega::Int(T.DistanceY));
+			float TY = Mega::Int(T.DistanceY);
+			Place(TimersText, Mapped, Mega::Int(T.DistanceX), Mapped == 1 ? BelowMinimap(TY) : TY);
 			Show(TimersText, Mega::On(T.Enabled) ? Timers(T) : "");
 		}
+	}
+
+	// A box in the top right corner starts below the room kept for a minimap (another mod's: HUD and Map
+	// Improvements puts one there; MegaMod: Extras, "room for a minimap").
+	float BelowMinimap(float Y)
+	{
+		const UMegaSettings_Extras E = UMegaSettings_Extras.DefaultObject;
+		float Room = Mega::Int(E.MinimapRoom);
+		return Y < Room ? Room : Y;
 	}
 
 	// ---- notes ----
@@ -151,7 +161,10 @@ class UMegaHud : UGothicModExt_WidgetExtension
 		if (Style == 2)
 			Place(NotesText, 5, 0.0f, 160.0f);
 		else
-			Place(NotesText, Mega::Int(G.NotePosition), 24.0f, 24.0f);     // 1 top right, 2 top left, 3 bottom right, 4 bottom left
+		{
+			int Corner = Mega::Int(G.NotePosition);     // 1 top right, 2 top left, 3 bottom right, 4 bottom left
+			Place(NotesText, Corner, 24.0f, Corner == 1 ? BelowMinimap(24.0f) : 24.0f);
+		}
 		FString Content = "";
 		if (Style != 3)
 		{
@@ -266,6 +279,11 @@ class UMegaHud : UGothicModExt_WidgetExtension
 			KeyLine(Lines, Mega::Int(W.EveningKey), f"wait until {Mega::Int(W.EveningHour)}:00");
 		}
 		KeyLine(Lines, Mega::Int(M.FixKey), "put the scavenger right");
+		const UMegaSettings_Extras E = UMegaSettings_Extras.DefaultObject;
+		if (Mega::On(E.TorchEnabled))
+			KeyLine(Lines, Mega::Int(E.TorchKey), "draw / put away the torch");
+		if (Mega::On(E.OutlineEnabled))
+			KeyLine(Lines, Mega::Int(E.OutlineKey), "loot outlines on / off");
 		return Lines;
 	}
 }
