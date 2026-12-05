@@ -159,7 +159,7 @@ class UMegaLocks : UGothicModExt_WorldSubsystem
 	{
 		if (!Want && !Mine && !Always)
 			return false;
-		float Current = 0.0f;
+		float32 Current = 0.0f;
 		if (!Abilities.TryGetAttributeCurrentValue(UAttributeSet_Lockpicking::StaticClass(), Attribute, Current))
 			return Mine;
 		float Target = Want ? Value : Own;
@@ -218,8 +218,8 @@ class UMegaLocks : UGothicModExt_WorldSubsystem
 	void Started(const UMegaSettings_Locks S, UGothicAbilitySystemComponent Abilities, int L)
 	{
 		FString Text = "";
-		float Precision = 0.0f;
-		float Durability = 0.0f;
+		float32 Precision = 0.0f;
+		float32 Durability = 0.0f;
 		Abilities.TryGetAttributeCurrentValue(UAttributeSet_Lockpicking::StaticClass(), n"LockpickPrecision", Precision);
 		Abilities.TryGetAttributeCurrentValue(UAttributeSet_Lockpicking::StaticClass(), n"LockpickDurability", Durability);
 		if (MinePrecision)

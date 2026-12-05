@@ -177,6 +177,8 @@ def main():
     with open(os.path.join(backup, "README.txt"), "w", encoding="utf-8") as f:
         f.write("Backup of install_modkit.py, %s.\nRollback: python install_modkit.py --rollback \"%s\"\n" % (stamp, backup))
     print("INSTALLED: %d files; backup %s" % (len(new), backup))
+    print("Enable it in the game's mod list: Steam launch options -ModManagementUI, tick \"MegaMod (unofficial)\", "
+          "Start Game. First start (compile errors listed): launch options -as-development-mode.")
     return 0
 
 

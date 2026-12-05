@@ -1,4 +1,4 @@
-# G1R_MegaMod - handoff, 2026-11-05 (cloud)
+# G1R_MegaMod - handoff, 2026-12-05 (cloud)
 
 Rules and commands: `CLAUDE.md` (read it first). This file: what the project is, where it stands, the next step, the
 queue. Keep it current: when a step is done, change its line here (one line). `mega\PLAN-NEXT.md` and `mega\PLAN.md`
@@ -17,7 +17,9 @@ committed). From now on this repository is the source; `<h>\mega` on the PC is t
   UE4SS.dll". No UE4SS mod can run (the megamod, HUDMap, SharedModMenu, PLuaModLoader, the native ones). Evading the
   check is not done (the developer asks for its API). The player chose (2026-11-05, "Do all please."): the port of
   the modules to the official ModKit. Written in the cloud the same day: `modkit/` (megamod 0.4.0, not compiled yet;
-  `modkit/README.md`), installer `deploy/install_modkit.py`. Next: P8 on the PC. 0.3.6 is not installed (it cannot run).
+  `modkit/README.md`), installer `deploy/install_modkit.py`. 2026-12-05: 0.4.1 (nine certain compile errors fixed,
+  found by the new `modkit/tools/check_types.py`); the other mods on 1.1: `research/othermods-1.1.md` (P9). Next: P8
+  on the PC. 0.3.6 is not installed (it cannot run).
 - The game got its Feature Update 1 on 2026-10-29, with the official ModKit (the game's scripts, public): P7. In the
   cloud: the mod's data and names checked against it, 0.3.6 made (committed, not installed; it contains 0.3.5).
 - Next, local session: P7 steps 1-4 on the PC, then release 0.3.6 + app 2.1.2 (section 3).
@@ -87,7 +89,7 @@ committed). From now on this repository is the source; `<h>\mega` on the PC is t
 
 ## 3. Next step
 
-**Local session: P8 - install the ModKit package 0.4.0 and the first start with compile errors shown.** The UE4SS
+**Local session: P8 - install the ModKit package 0.4.1 and the first start with compile errors shown.** The UE4SS
 release below (0.3.6) waits: the game exits when UE4SS is loaded.
 
 **Local session: the game update (P7 steps 1-4), then release megamod 0.3.6 + settings app 2.1.2.** 0.3.6 = 0.3.5
@@ -462,8 +464,12 @@ ModKit (scripts and reference) is unchanged since 2026-10-29, so a 1.1 hotfix af
 was reachable from the cloud: the install of 0.3.6 + app 2.1.2 (section 3, P7 steps 1-4) waits for a local session.
 
 ### P8 - the game refuses UE4SS (1.1 hotfix, 2026-11-05) - the ModKit port (the player: "Do all please.")
-Written in the cloud 2026-11-05: `modkit/G1R_MegaMod` (0.4.0; what is ported and what not: `modkit/README.md`). Steps
-on the PC, one at a time:
+Written in the cloud 2026-11-05: `modkit/G1R_MegaMod` (0.4.0; what is ported and what not: `modkit/README.md`).
+2026-12-05 (cloud): 0.4.1 - `modkit/tools/check_types.py` (members against their class with the game's mixins,
+overrides, out parameters): nine `float` variables passed to the game's `float32&` attribute reads (locks, movement,
+regen) -> `float32`; both checkers 0 problems, also over a locally generated `MegaRegrowth.as` (801 herb, 1516 loose
+spawners); suite 27 / 7478, lint 188 / 0 (UE4SS mod unchanged). The steps had no way to enable the mod: added (step 4).
+Steps on the PC, one at a time:
 1. Game closed (`Get-Process G1R*`). Saves: hash list first (`audit_megamod.py` way), copies kept.
 2. `git clone https://github.com/AlkimiaInteractive/G1R-Modkit` (any folder), then
    `python modkit/tools/gen_regrowth.py <clone>/Script` (writes `Repopulate/MegaRegrowth.as`, not committed: it holds
@@ -471,9 +477,12 @@ on the PC, one at a time:
 3. `python deploy/install_modkit.py --check`, then `python deploy/install_modkit.py --disable-ue4ss
    --scavenger-name "<the name in his mount config.lua>"` (moves dwmapi.dll into the backup; `ue4ss\` stays with its
    hash; the UE4SS mod folder `ue4ss\Mods\G1R_MegaMod` stays as it is).
-4. The player starts the game himself with `-as-development-mode` (Steam launch options) and sends the compile errors
-   (log `%LOCALAPPDATA%\G1R\Saved\Logs`). Fix in the cloud or locally; repeat until it compiles. Name checker:
-   `python modkit/tools/check_as.py <clone>/Script <reference>`.
+4. The player enables the mod and starts the game himself: Steam launch options `-ModManagementUI` once (tick
+   "MegaMod (unofficial)", Start Game) or `-Mods="G1R_MegaMod"`, plus `-as-development-mode`; he sends the compile
+   errors (log `%LOCALAPPDATA%\G1R\Saved\Logs`). Fix in the cloud or locally; repeat until it compiles. Checkers
+   before every new try: `python modkit/tools/check_as.py <clone>/Script <reference>` and
+   `python modkit/tools/check_types.py <clone>/Script <reference>/script-reference` (reference = the ModKit's
+   gh-pages branch).
 5. Once it compiles: his values in Options, read from his `config.lua` files (CLAUDE.md: 10x XP = Experience /
    Multiplier 10; Wait on Y = Time / ShortKey 25, ShortMinutes 30; keys without a number, e.g. OEM_SIX, need another
    key). Then one session: every line `[MegaMod <module>]` in the game's log is evidence; facts files get IN-GAME rows.
@@ -481,6 +490,18 @@ on the PC, one at a time:
    items listed as "Not ported" in `modkit/README.md`.
 7. License (ModKit LICENSE.txt 3.8): no new decompiling / disassembling of the game; facts come from the ModKit's
    scripts and reference from now on.
+
+### P9 - the other mods on game version 1.1 (the player 2026-12-05: "see if there have been released updates to the mods we need for some of the minimap mods")
+Cloud part DONE 2026-12-05: `research/othermods-1.1.md` (web search; Nexus pages not reachable from the cloud).
+HUDMap and FocusNearbyPickups / PLuaModLoader / SharedModMenu: UE4SS only, no 1.1 version. Options: HUD and Map
+Improvements 6.0.0 (ModKit; minimap, compass, NPC tracking) for HUDMap; Quick Loot (ModKit) in part for the
+highlighting. Native 1.1 releases without UE4SS: Auto Pick Up (area-autoloot), Show Item Value. Unknown: PutAwayTorch,
+BystanderXP, the Snappier Blocking pak. Three community ways to run UE4SS on 1.1 exist (renamed DLL, unlocker,
+patched executable) - not used (section 0).
+Decisions of the player (nothing installed or replaced without them): which of these to install; whether to set
+the HUD and Map Improvements minimap to his HUDMap values (top right, north up, scale 1.0625, offsets 25 - its own
+settings, written by him or with his word). Local session after his choice: game closed, backup, install from the
+mod pages, his old UE4SS mod folders left in place.
 
 ## 5. Open questions for the player (asked once; do not ask again, act on the answer when it comes)
 

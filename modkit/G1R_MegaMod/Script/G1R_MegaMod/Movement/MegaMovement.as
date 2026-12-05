@@ -52,7 +52,7 @@ class UMegaMovement : UGothicModExt_WorldSubsystem
 	{
 		if (!IsValid(Abilities))
 			return;
-		float Base = 0.0f;
+		float32 Base = 0.0f;
 		if (!Abilities.TryGetAttributeBaseValue(UAttributeSet_Movement::StaticClass(), n"SpeedModifier", Base))
 			return;
 		if (Math::Abs(Base - Want) <= SAME)

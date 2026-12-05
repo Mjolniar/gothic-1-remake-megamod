@@ -94,7 +94,7 @@ class UMegaRegen : UGothicModExt_WorldSubsystem
 
 	float CircleShare(const UMegaSettings_Regen S, UGothicAbilitySystemComponent Abilities)
 	{
-		float Level = 0.0f;
+		float32 Level = 0.0f;
 		if (!Abilities.TryGetAttributeCurrentValue(UAttributeSet_Mana::StaticClass(), n"MagicianLevel", Level))
 			return 1.0f;
 		int Circle = Math::RoundToInt(Level);
@@ -109,9 +109,9 @@ class UMegaRegen : UGothicModExt_WorldSubsystem
 		FName Key, FName TopKey, FString Word, float Flat, float Percent, float Factor, float StepSeconds, int UpTo,
 		int PauseSeconds, int ArmedPercent, float Seconds, AGothicPlayerState Hero, const UMegaSettings_Regen S)
 	{
-		float Value = 0.0f;
-		float Base = 0.0f;
-		float Top = 0.0f;
+		float32 Value = 0.0f;
+		float32 Base = 0.0f;
+		float32 Top = 0.0f;
 		if (!Abilities.TryGetAttributeCurrentValue(Set, Key, Value) || !Abilities.TryGetAttributeBaseValue(Set, Key, Base)
 			|| !Abilities.TryGetAttributeCurrentValue(Set, TopKey, Top))
 			return;
@@ -160,7 +160,7 @@ class UMegaRegen : UGothicModExt_WorldSubsystem
 			Part.Carry = 0.0f;
 			return;
 		}
-		float Now = Value;
+		float32 Now = Value;
 		Abilities.TryGetAttributeCurrentValue(Set, Key, Now);
 		Part.Last = Now;
 		if (Mega::On(S.LogSteps))
